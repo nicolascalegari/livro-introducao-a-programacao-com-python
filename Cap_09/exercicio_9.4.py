@@ -1,6 +1,18 @@
-with open("impares.txt", "w") as impares, open("pares.txt", "w") as pares:
-    for n in range(0, 1000):
-        if n % 2 == 0:
-            pares.write(f"{n}\n")
-        else:
-            impares.write(f"{n}\n")
+import sys
+
+if len(sys.argv) != 4:
+    print("\nUso: exercicio_9.4.py primeiro segundo saida\n\n")
+else:
+    primeiro = open(sys.argv[1], "r")
+    segundo = open(sys.argv[2], "r")
+    saida = open(sys.argv[3], "w")
+
+    for l1 in primeiro:
+        saida.write(l1)
+
+    for l2 in segundo:
+        saida.write(l2)
+
+    primeiro.close()
+    segundo.close()
+    saida.close()
